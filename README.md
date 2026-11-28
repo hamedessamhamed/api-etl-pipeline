@@ -57,6 +57,24 @@ Quick check of the loaded data:
 sqlite3 database.db "SELECT COUNT(*) FROM users;"
 ```
 
+## Example run
+
+`python main.py` logs every stage to the console and to `logs/etl.log`:
+
+```
+2026-11-25 21:01:53 - INFO - ETL Pipeline Started
+2026-11-25 21:01:53 - INFO - Starting data extraction
+2026-11-25 21:01:53 - INFO - API response status: 200
+2026-11-25 21:01:53 - INFO - Successfully extracted 30 users
+2026-11-25 21:01:54 - INFO - Starting data transformation
+2026-11-25 21:01:56 - INFO - Data flattening completed
+2026-11-25 21:01:56 - INFO - Validation completed. Rows: 30, Columns: 53
+2026-11-25 21:01:57 - INFO - Starting data loading
+2026-11-25 21:01:57 - INFO - Successfully loaded data into table: users. Rows: 30, Columns: 53
+2026-11-25 21:01:57 - INFO - Verification: 30 rows in table users
+2026-11-25 21:01:57 - INFO - ETL Pipeline Finished
+```
+
 ## Project structure
 
 ```
